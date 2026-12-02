@@ -82,6 +82,11 @@ describe("generateDataset", () => {
         expect(memes).toHaveLength(2);
         expect(new Set(memes.map((f) => f.client_id)).size).toBe(2);
       }
+      if (v.categorie === "paiement_partiel" && v.niveau === "piege") {
+        // no reference: the target must be the customer's only open invoice
+        const cible = ds.factures.find((f) => f.numero === v.factures[0])!;
+        expect(ouvertes.filter((f) => f.client_id === cible.client_id).map((f) => f.numero)).toEqual(v.factures);
+      }
       if (v.categorie === "multi_factures") {
         // no single open invoice equals the total
         expect(ouvertes.some((f) => cents(f.montant_ttc) === montantDe(v))).toBe(false);
