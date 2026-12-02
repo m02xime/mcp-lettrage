@@ -210,10 +210,14 @@ export function generateDataset(seed = DEFAULT_SEED): Dataset {
   // ---------- eval scenarios (November statement lines, not yet matched) ----------
   const pool = rng.shuffle([...clients]);
   let poolIdx = 0;
+  // Clients reserved by a scenario that must stay unambiguous: no later scenario touches them.
+  const reserves = new Set<C>();
+  const aDesFacturesOuvertes = (c: C) =>
+    factures.some((f) => f.client === c && !lettrages.some((l) => l.facture === f));
   const prochainClient = (filtre: (c: C) => boolean = () => true): C => {
     for (let k = 0; k < pool.length; k++) {
       const c = pool[(poolIdx + k) % pool.length]!;
-      if (filtre(c)) {
+      if (!reserves.has(c) && filtre(c)) {
         poolIdx = (poolIdx + k + 1) % pool.length;
         return c;
       }
@@ -268,9 +272,14 @@ export function generateDataset(seed = DEFAULT_SEED): Dataset {
       () => `${pfx}${nom} ${avecRefs ? fs.map((f) => "F" + f.numero.slice(-4).replace(/^0+/, "")).join(" ") : "REGLEMENT RELEVE " + rng.pick(["OCT", "SEPT"])}`);
   });
   repeter(4, (() => { let i = 0; return () => { // partial payment
-    const c = prochainClient(); const d = dateReleve(); const f = factureOuverte(c, d);
+    const avecRef = i++ < 2;
+    // Without a reference, the customer must have no other open invoice,
+    // otherwise nobody could tell which invoice the instalment is for.
+    const c = prochainClient(avecRef ? undefined : (x) => !aDesFacturesOuvertes(x));
+    if (!avecRef) reserves.add(c);
+    const d = dateReleve(); const f = factureOuverte(c, d);
     const paye = Math.round(f.ttc * rng.pick([0.3, 0.4, 0.5, 0.6, 0.7]));
-    const nom = nomBanque(c, "bruite"); const pfx = prefixe(); const avecRef = i++ < 2;
+    const nom = nomBanque(c, "bruite"); const pfx = prefixe();
     scenario("paiement_partiel", avecRef ? "moyen" : "piege", "paiement_partiel", [f], [], d, paye,
       () => `${pfx}${nom}${avecRef ? " ACOMPTE " + refCourte(f) : ""}`);
   }; })());

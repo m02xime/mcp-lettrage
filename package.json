@@ -12,7 +12,8 @@
     "db:migrate": "tsx scripts/migrate.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "db:seed": "tsx scripts/seed.ts"
+    "db:seed": "tsx scripts/seed.ts",
+    "tools:accuracy": "tsx scripts/tool-accuracy.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.16.0",
