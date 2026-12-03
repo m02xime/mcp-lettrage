@@ -35,7 +35,7 @@ $env:DATABASE_URL = "postgres://...hosted..."
 npm run db:seed
 ```
 
-Then give the server a **read-only** role. It cannot read the ground-truth schema, so the agent cannot see the answers:
+Set `DB_READ_ONLY=1` on the server: every session then refuses writes (`default_transaction_read_only`), whatever the role. For defence in depth, also give the server a **read-only** role. It cannot read the ground-truth schema, so the agent cannot see the answers:
 
 ```sql
 CREATE ROLE lettrage_lecture LOGIN PASSWORD '...';
@@ -43,11 +43,15 @@ GRANT USAGE ON SCHEMA public TO lettrage_lecture;
 GRANT SELECT ON ALL TABLES IN SCHEMA public TO lettrage_lecture;
 ```
 
-### 2. Server (any host that runs a Dockerfile or Node 20+: Render, Railway, Fly.io…)
+### 2. Server (any host that runs a Dockerfile or Node 20+: Railway, Render, Fly.io…)
+
+On Railway: one project with a PostgreSQL service and a service deployed from the GitHub repository (the Dockerfile is picked up automatically); set `DATABASE_URL` to the reference `${{Postgres.DATABASE_URL}}` (private network), seed through the database's public URL, then *Settings → Networking → Generate Domain*.
+
 
 - Build: the repository's `Dockerfile` (or `npm ci && npm run build`, start `npm run start:http`)
 - Environment:
   - `DATABASE_URL`: the read-only role's connection string
+  - `DB_READ_ONLY`: `1`
   - `ALLOWED_HOSTS`: the public hostname, e.g. `mcp-lettrage.onrender.com` (Host-header check)
   - `RATE_LIMIT_PER_MIN` (optional): requests per minute per IP, default 60
 - Health check path: `/health`

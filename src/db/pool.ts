@@ -12,4 +12,9 @@ export function databaseUrl(): string {
   return url;
 }
 
-export const pool = new pg.Pool({ connectionString: databaseUrl(), max: 5 });
+// DB_READ_ONLY=1 (hosted server): every session refuses writes, whatever the role's rights.
+export const pool = new pg.Pool({
+  connectionString: databaseUrl(),
+  max: 5,
+  ...(process.env.DB_READ_ONLY === "1" ? { options: "-c default_transaction_read_only=on" } : {}),
+});
