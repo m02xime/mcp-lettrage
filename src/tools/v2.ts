@@ -361,4 +361,29 @@ export const expliquerEcartV2 = defineTool({
   },
 });
 
-export const outilsV2 = [rapprocherPaiementV2, chercherFacturesV2, soldeClientV2, expliquerEcartV2];
+// ---------------------------------------------------------------------------
+
+export const listerRelevesALettrerV2 = defineTool({
+  name: "lister_releves_a_lettrer",
+  description:
+    "Liste les lignes de relevé bancaire reçues et pas encore lettrées (id, date, libellé, montant), " +
+    "des plus anciennes aux plus récentes. Point de départ d'une session de lettrage : enchaîner ensuite " +
+    "rapprocher_paiement sur chaque releve_id.",
+  schema: z.object({
+    date_min: z.string().optional().describe("AAAA-MM-JJ"),
+    date_max: z.string().optional().describe("AAAA-MM-JJ"),
+    limite: z.number().int().max(100).optional().describe("Défaut 20"),
+  }),
+  handler: async ({ date_min, date_max, limite }) => {
+    const { rows } = await pool.query(
+      `SELECT id AS releve_id, date_operation AS date, libelle, montant FROM releves_bancaires r
+        WHERE NOT EXISTS (SELECT 1 FROM lettrages l WHERE l.releve_id = r.id)
+          AND ($1::date IS NULL OR date_operation >= $1) AND ($2::date IS NULL OR date_operation <= $2)
+        ORDER BY date_operation, id LIMIT $3`,
+      [date_min ?? null, date_max ?? null, limite ?? 20],
+    );
+    return { lignes: rows, nombre: rows.length };
+  },
+});
+
+export const outilsV2 = [rapprocherPaiementV2, chercherFacturesV2, soldeClientV2, expliquerEcartV2, listerRelevesALettrerV2];

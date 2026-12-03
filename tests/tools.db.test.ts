@@ -1,5 +1,5 @@
 // Tool behaviour on the seeded database (run `npm run db:seed` first).
-import "dotenv/config";
+import "../src/env.js";
 import { readdir, readFile } from "node:fs/promises";
 import { afterAll, describe, expect, it } from "vitest";
 
