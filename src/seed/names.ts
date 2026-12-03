@@ -26,14 +26,16 @@ export const VILLES = [
   "Besançon", "Montélimar", "Aix-les-Bains", "Oyonnax", "Villefranche-sur-Saône",
 ] as const;
 
+// Generic B2B services. Keep 12 entries: the PRNG draws an index, so changing the
+// count would shift every value generated after it.
 export const OBJETS = [
-  "Formation sécurité incendie", "Maintenance extincteurs", "Audit conformité ERP",
-  "Formation SST", "Vérification annuelle", "Prestation de conseil", "Location matériel",
-  "Contrat d'entretien", "Fourniture signalétique", "Formation habilitation électrique",
-  "Exercice d'évacuation", "Formation manipulation extincteurs",
+  "Fournitures de bureau", "Abonnement logiciel", "Prestation de conseil",
+  "Location de véhicule", "Maintenance informatique", "Développement site web", "Location matériel",
+  "Contrat d'entretien", "Impression de documents", "Transport de marchandises",
+  "Nettoyage des locaux", "Traduction de documents",
 ] as const;
 
 export const MOTIFS_AVOIR = [
-  "Remise commerciale", "Annulation session", "Erreur de facturation",
+  "Remise commerciale", "Annulation de commande", "Erreur de facturation",
   "Geste commercial", "Prestation non réalisée",
 ] as const;
