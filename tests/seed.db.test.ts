@@ -1,5 +1,5 @@
 // Checks that the database content matches the generator (run `npm run db:seed` first).
-import "dotenv/config";
+import "../src/env.js";
 import { afterAll, describe, expect, it } from "vitest";
 import { generateDataset } from "../src/seed/generate.js";
 

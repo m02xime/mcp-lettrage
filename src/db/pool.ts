@@ -1,4 +1,4 @@
-import "dotenv/config";
+import "../env.js";
 import pg from "pg";
 
 // numeric -> JS number (amounts are < 1e9 with 2 decimals, safe in float64).
