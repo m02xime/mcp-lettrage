@@ -144,6 +144,7 @@ npm run build && npm run smoke -- dist              # MCP server over real stdio
 | `build`, `start` | compile to `dist/`, start the MCP server (`--tools v1\|v2`, default v2) |
 | `smoke [-- dist]` | spawn the server over stdio, list tools, match one line |
 | `desktop-config [-- --both]` | print the Claude Desktop config block for this checkout |
+| `demo [-- v1]` | replay the Claude Desktop demo against the real MCP server over stdio, no LLM call |
 
 ## Demo in Claude Desktop
 
@@ -159,7 +160,7 @@ Paste the printed block into `claude_desktop_config.json` (Windows: `%APPDATA%\C
 3. *"Et `VIR RECU COUVERTURE MICHE` ?"* ("And this one?") → invoice minus an unapplied credit note, score 0.58, confirmed with `expliquer_ecart`
 4. *"`VIR INST GF SERVICES N FACT 0510` : qui est GF SERVICES ?"* ("Who is GF SERVICES?") → `solde_client` resolves the bank alias
 
-Full script: [`docs/claude-desktop.md`](docs/claude-desktop.md).
+Full script: [`docs/claude-desktop.md`](docs/claude-desktop.md). To see what each tool returns for these lines without Claude Desktop or an API key: `npm run demo` (and `npm run demo -- v1` for comparison: v1 finds nothing for the first two).
 
 ## Repository layout
 
