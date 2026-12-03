@@ -1,5 +1,7 @@
 # mcp-lettrage
 
+[![CI](https://github.com/m02xime/mcp-lettrage/actions/workflows/ci.yml/badge.svg)](https://github.com/m02xime/mcp-lettrage/actions/workflows/ci.yml)
+
 **An MCP server for bank reconciliation, and an eval suite that measures whether its tools actually help an agent.**
 
 *Lettrage* is the French accounting term for matching each incoming bank payment to the customer invoices it settles. It sounds trivial until you read a real bank statement:
@@ -111,13 +113,34 @@ What the numbers say:
 - **A missing capability fails silently.** v1 has no access to credit notes. On the 4 credit-note cases, in all 3 passes, the agent found the right invoice and the right gap amount, then reported a *partial payment*: a confident, plausible, wrong answer that in real life means chasing a customer for money they do not owe. Nothing in the transcript looks like a failure; only the eval catches it. v2's `expliquer_ecart` and `solde_client` surface unapplied credit notes, and the category goes from 0 % to 100 %.
 - **Better tools mean fewer calls, not just better answers.** v1 compensates for exact-match-only tools by calling `chercher_factures` on every case (3.2 tool calls per case, p95 latency 11.6 s). v2 resolves most lines with one `rapprocher_paiement` call and uses the others to confirm (1.9 calls, p95 8.0 s), for about the same cost as v1.
 - **Stable across reruns.** The pass rate does not move between the 3 passes (std dev 0) and no case flips between pass and fail. The v1 credit-note failure is systematic, not noise.
-- **Limits.** One model at one effort level; 54 cases from one generator (whose scenarios v2 was built to cover, see section 1). A weaker or cheaper model (Sonnet, Haiku) is where the no-tools baseline and v1 would be expected to drop; that comparison is one flag away (`--model`) and has not been run.
+- **Limits.** One effort level (`medium`); 54 cases from one generator (whose scenarios v2 was built to cover, see section 1). A smaller model is where differences should grow: see the Haiku run below.
 
 ```bash
 npm run evals                          # this run: 54 cases x 3 configs x 3 passes (~$14)
 npm run evals -- --limit 5 --runs 1    # quick trial (~$1)
-npm run evals -- --model claude-sonnet-5-5 --configs sans_outil,v2
+npm run evals -- --model claude-haiku-5-5   # section 3 (~$0.45)
 ```
+
+### 3. Same evals on a small model: Claude Haiku 5.5
+
+`claude-haiku-5-5`, effort `medium`, same 486 conversations, 9 minutes, **$0.44** in total. Raw data: [`evals/results/2026-12-03T09-44-55/`](evals/results/2026-12-03T09-44-55/).
+
+| Metric | no tools (whole ledger in prompt) | tools v1 | tools v2 |
+|---|---:|---:|---:|
+| **Pass rate** (± std dev across 3 passes) | **99.4 %** ± 1.1 | **87.0 %** ± 0 | **98.8 %** ± 1.1 |
+| ↳ traps (21) | 98.4 % | 66.7 % | 96.8 % |
+| Cases passed in every pass / never | 53 / 0 | 47 / 7 | 52 / 0 |
+| Input tokens / case | 23,059 | 6,556 | 10,900 |
+| **Cost / case** | $0.0014 | $0.0007 | **$0.0006** |
+| Latency p50 / p95 | 3.2 s / 4.9 s | 5.4 s / 9.0 s | 4.3 s / 6.6 s |
+| Tool calls / case | 0 | 3.3 | 2.4 |
+
+Failures by category: v1 fails **every credit-note case (12/12) and now every discount case (9/9)**; v2 misses 2 of 9 double-payment runs; no-tools misses 1 of 12 instalment runs.
+
+- **The smaller model widens the v1 gap.** On Opus, v1 only missed credit notes; on Haiku it also misreads the 2 % early-payment discount (9/9 failures), because nothing in v1's output points at the invoice's discount terms. v2 states them in the candidate (`écart escompte`) and Haiku gets all of them.
+- **Tools v2 on Haiku: 98.8 % for $0.0006 per bank line**, 30× cheaper than v2 on Opus ($0.019) for 1.2 points less, and 2.3× cheaper than pasting the ledger into Haiku's prompt. For a high-volume reconciliation job, this is the configuration to ship.
+- **The 2 v2 misses are a convention, not a matching error.** On a double payment, Haiku found the already-settled invoice and the right gap amount but listed no invoice (`factures: []`), whereas the grader expects the invoice that was paid twice. The prompt does not say which one is right; making it explicit is the next fix to try.
+- **Variance appears on the small model.** Opus never flipped between passes; on Haiku 3 cases do (1 no-tools, 2 v2), which is why the suite runs several passes.
 
 ## How it is graded
 
