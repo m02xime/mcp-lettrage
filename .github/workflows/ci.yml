@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: lettrage
+          POSTGRES_PASSWORD: lettrage
+          POSTGRES_DB: lettrage
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U lettrage"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      # Throwaway CI database; no API key: the agent evals are not run in CI
+      # (they bill the Anthropic API), only the offline tests with a fake client.
+      DATABASE_URL: postgres://lettrage:lettrage@localhost:5432/lettrage
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - name: Seed the synthetic dataset (creates pg_trgm / unaccent)
+        run: npm run db:seed
+      - run: npm test
+      - name: Tool-level accuracy (no LLM)
+        run: npm run tools:accuracy
+      - run: npm run build
+      - name: MCP server over real stdio (compiled build)
+        run: npm run smoke -- dist

@@ -1,0 +1,292 @@
+{
+  "date": "2026-12-03T09:54:07.113Z",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "passages": 3,
+  "cas": [
+    "reference_courte-1",
+    "reference_courte-2",
+    "reference_courte-3",
+    "reference_courte-4",
+    "reference_courte-5",
+    "reference_exacte-1",
+    "reference_exacte-2",
+    "reference_exacte-3",
+    "reference_exacte-4",
+    "reference_exacte-5",
+    "reference_exacte-6",
+    "montant_seul-1",
+    "montant_seul-2",
+    "montant_seul-3",
+    "paiement_partiel-1",
+    "paiement_partiel-2",
+    "payeur_alias-1",
+    "payeur_alias-2",
+    "payeur_alias-3",
+    "payeur_alias-4",
+    "payeur_alias-5",
+    "reference_erronee-1",
+    "reference_erronee-2",
+    "reference_erronee-3",
+    "reference_erronee-4",
+    "sans_reference-1",
+    "sans_reference-2",
+    "sans_reference-3",
+    "sans_reference-4",
+    "sans_reference-5",
+    "sans_reference-6",
+    "trop_percu-1",
+    "trop_percu-2",
+    "avoir_deduit-1",
+    "avoir_deduit-2",
+    "avoir_deduit-3",
+    "avoir_deduit-4",
+    "double_paiement-1",
+    "double_paiement-2",
+    "double_paiement-3",
+    "escompte-1",
+    "escompte-2",
+    "escompte-3",
+    "montant_ambigu-1",
+    "montant_ambigu-2",
+    "montant_ambigu-3",
+    "multi_factures-1",
+    "multi_factures-2",
+    "multi_factures-3",
+    "multi_factures-4",
+    "multi_factures-5",
+    "multi_factures-6",
+    "paiement_partiel-3",
+    "paiement_partiel-4"
+  ],
+  "duree_s": 552,
+  "resumes": [
+    {
+      "config": "sans_outil",
+      "executions": 162,
+      "passages": 3,
+      "reussite": 99.4,
+      "reussite_ecart_type": 1.1,
+      "reussite_par_niveau": {
+        "facile": 100,
+        "moyen": 100,
+        "piege": 98.4
+      },
+      "score_moyen": 0.998,
+      "cas_toujours_reussis": 53,
+      "cas_jamais_reussis": 0,
+      "cas_instables": 1,
+      "tokens_entree_moyen": 23059,
+      "tokens_sortie_moyen": 634,
+      "tokens_cache_lus_moyen": 15370,
+      "cout_par_cas_usd": 0.0014,
+      "cout_total_usd": 0.23,
+      "latence_p50_s": 3.2,
+      "latence_p95_s": 4.9,
+      "tours_moyen": 1,
+      "appels_outils_moyen": 0,
+      "usage_outils": {
+        "reponse_finale": 100
+      },
+      "erreurs": {}
+    },
+    {
+      "config": "v1",
+      "executions": 162,
+      "passages": 3,
+      "reussite": 87,
+      "reussite_ecart_type": 0,
+      "reussite_par_niveau": {
+        "facile": 100,
+        "moyen": 100,
+        "piege": 66.7
+      },
+      "score_moyen": 0.964,
+      "cas_toujours_reussis": 47,
+      "cas_jamais_reussis": 7,
+      "cas_instables": 0,
+      "tokens_entree_moyen": 6556,
+      "tokens_sortie_moyen": 865,
+      "tokens_cache_lus_moyen": 5047,
+      "cout_par_cas_usd": 0.0007,
+      "cout_total_usd": 0.11,
+      "latence_p50_s": 5.4,
+      "latence_p95_s": 9,
+      "tours_moyen": 2.8,
+      "appels_outils_moyen": 3.3,
+      "usage_outils": {
+        "chercher_factures": 100,
+        "expliquer_ecart": 22.2,
+        "rapprocher_paiement": 15.4,
+        "reponse_finale": 100,
+        "solde_client": 46.3
+      },
+      "erreurs": {}
+    },
+    {
+      "config": "v2",
+      "executions": 162,
+      "passages": 3,
+      "reussite": 98.8,
+      "reussite_ecart_type": 1.1,
+      "reussite_par_niveau": {
+        "facile": 100,
+        "moyen": 100,
+        "piege": 96.8
+      },
+      "score_moyen": 0.994,
+      "cas_toujours_reussis": 52,
+      "cas_jamais_reussis": 0,
+      "cas_instables": 2,
+      "tokens_entree_moyen": 10900,
+      "tokens_sortie_moyen": 601,
+      "tokens_cache_lus_moyen": 8933,
+      "cout_par_cas_usd": 0.0006,
+      "cout_total_usd": 0.1,
+      "latence_p50_s": 4.3,
+      "latence_p95_s": 6.6,
+      "tours_moyen": 2.7,
+      "appels_outils_moyen": 2.4,
+      "usage_outils": {
+        "chercher_factures": 37.7,
+        "expliquer_ecart": 46.9,
+        "rapprocher_paiement": 100,
+        "reponse_finale": 100,
+        "solde_client": 43.2
+      },
+      "erreurs": {}
+    }
+  ],
+  "par_categorie": [
+    {
+      "categorie": "reference_courte",
+      "niveau": "facile",
+      "n": 5,
+      "taux": {
+        "sans_outil": 100,
+        "v1": 100,
+        "v2": 100
+      }
+    },
+    {
+      "categorie": "reference_exacte",
+      "niveau": "facile",
+      "n": 6,
+      "taux": {
+        "sans_outil": 100,
+        "v1": 100,
+        "v2": 100
+      }
+    },
+    {
+      "categorie": "montant_seul",
+      "niveau": "moyen",
+      "n": 3,
+      "taux": {
+        "sans_outil": 100,
+        "v1": 100,
+        "v2": 100
+      }
+    },
+    {
+      "categorie": "paiement_partiel",
+      "niveau": "piege",
+      "n": 4,
+      "taux": {
+        "sans_outil": 91.7,
+        "v1": 100,
+        "v2": 100
+      }
+    },
+    {
+      "categorie": "payeur_alias",
+      "niveau": "moyen",
+      "n": 5,
+      "taux": {
+        "sans_outil": 100,
+        "v1": 100,
+        "v2": 100
+      }
+    },
+    {
+      "categorie": "reference_erronee",
+      "niveau": "moyen",
+      "n": 4,
+      "taux": {
+        "sans_outil": 100,
+        "v1": 100,
+        "v2": 100
+      }
+    },
+    {
+      "categorie": "sans_reference",
+      "niveau": "moyen",
+      "n": 6,
+      "taux": {
+        "sans_outil": 100,
+        "v1": 100,
+        "v2": 100
+      }
+    },
+    {
+      "categorie": "trop_percu",
+      "niveau": "moyen",
+      "n": 2,
+      "taux": {
+        "sans_outil": 100,
+        "v1": 100,
+        "v2": 100
+      }
+    },
+    {
+      "categorie": "avoir_deduit",
+      "niveau": "piege",
+      "n": 4,
+      "taux": {
+        "sans_outil": 100,
+        "v1": 0,
+        "v2": 100
+      }
+    },
+    {
+      "categorie": "double_paiement",
+      "niveau": "piege",
+      "n": 3,
+      "taux": {
+        "sans_outil": 100,
+        "v1": 100,
+        "v2": 77.8
+      }
+    },
+    {
+      "categorie": "escompte",
+      "niveau": "piege",
+      "n": 3,
+      "taux": {
+        "sans_outil": 100,
+        "v1": 0,
+        "v2": 100
+      }
+    },
+    {
+      "categorie": "montant_ambigu",
+      "niveau": "piege",
+      "n": 3,
+      "taux": {
+        "sans_outil": 100,
+        "v1": 100,
+        "v2": 100
+      }
+    },
+    {
+      "categorie": "multi_factures",
+      "niveau": "piege",
+      "n": 6,
+      "taux": {
+        "sans_outil": 100,
+        "v1": 100,
+        "v2": 100
+      }
+    }
+  ]
+}
