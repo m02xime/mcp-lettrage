@@ -84,30 +84,39 @@ Is the **top candidate** of `rapprocher_paiement` exactly right (invoices, gap t
 
 On five other seeds the tools never saw (`npm run db:seed -- 1` … `5`), v1 scores 25-29 / 54 and v2 54 / 54. One held-out failure ("SARL TRANSPORTS", a name too generic to identify the customer, plus a typo in the reference) led to a general fix rather than a special case. **Caveat:** the generator and v2 have the same author, so 54/54 mainly shows that v2 covers the scenarios the generator produces. The agent evals below are the real test.
 
-### 2. Agent evals: trial run only
+### 2. Agent evals: Claude with no tools vs tools v1 vs tools v2
 
-`claude-opus-5-5`, effort `medium`, **5 cases** spread across levels (2 easy, 2 medium, 1 trap) × 3 configs × **1 pass**, 15 conversations, $0.88 in total. Raw data: [`evals/results/2026-12-03T08-16-49/`](evals/results/2026-12-03T08-16-49/).
+`claude-opus-5-5`, effort `medium`, **54 cases × 3 configs × 3 passes = 486 conversations**, 10 minutes, **$13.76** in total. Raw data (every run, answer, tool sequence, tokens): [`evals/results/2026-12-03T09-21-13/`](evals/results/2026-12-03T09-21-13/).
 
-| Metric | no tools | tools v1 | tools v2 |
+| Metric | no tools (whole ledger in prompt) | tools v1 | tools v2 |
 |---|---:|---:|---:|
-| Pass rate | 5 / 5 | 5 / 5 | 5 / 5 |
-| Input tokens / case | 23,058 | 5,614 | 9,857 |
-| Output tokens / case | 388 | 456 | 397 |
-| Cost / case | $0.123 | $0.022 | $0.031 |
-| Latency p50 / p95 | 6.1 s / 6.8 s | 6.7 s / 7.4 s | 5.0 s / 6.9 s |
-| Tool calls / case | 0 | 3.0 | 1.8 |
+| **Pass rate** (± std dev across 3 passes) | **100 %** ± 0 | **92.6 %** ± 0 | **100 %** ± 0 |
+| ↳ easy (11 cases) | 100 % | 100 % | 100 % |
+| ↳ medium (22) | 100 % | 100 % | 100 % |
+| ↳ traps (21) | 100 % | 81 % | 100 % |
+| Cases passed in every pass / never | 54 / 0 | 50 / 4 | 54 / 0 |
+| Input tokens / case (incl. cache) | 23,059 | 6,123 | 10,693 |
+| Output tokens / case | 375 | 533 | 424 |
+| **Cost / case** | **$0.049** | $0.017 | **$0.019** |
+| Latency p50 / p95 | 4.1 s / 7.2 s | 5.1 s / 11.6 s | 4.3 s / 8.0 s |
+| Model turns / case | 1 | 2.7 | 2.7 |
+| Tool calls / case | 0 | 3.2 | 1.9 |
+| Tools used (% of runs) | – | `rapprocher_paiement` 100 %, `chercher_factures` 100 %, `expliquer_ecart` 29 %, `solde_client` 26 % | `rapprocher_paiement` 100 %, `solde_client` 51 %, `expliquer_ecart` 21 %, `chercher_factures` 13 % |
 
-What this trial does and does not show:
+Per category, every configuration passes every case **except v1 on `avoir_deduit` (credit note deducted): 0 / 12 runs**. Full per-category table: [`summary.md`](evals/results/2026-12-03T09-21-13/summary.md).
 
-- **Opus 5.5 does not need tools to be accurate on these 5 cases** when the whole ledger (≈ 570 invoices) is pasted into its prompt. That baseline costs **4-6× more per case**, and it would not scale to a real ledger.
-- **v1 gets there by brute force**: it calls `chercher_factures` on every case (4 calls on the typo case), working around the tool's weaknesses. v2 needs fewer calls and uses `solde_client` / `expliquer_ecart` to confirm.
-- **It does not cover the hardest traps**: none of the 5 sampled cases is a multi-invoice payment, discount, credit note, double payment or instalment, exactly where the tool-only numbers diverge. Five cases and one pass say nothing about variance either.
+What the numbers say:
 
-The full run (54 cases × 3 configs × 3 passes = 486 conversations) is one command away. Based on the trial, I estimate it at **$30-40** and about 15 minutes. I have not run it.
+- **Accuracy saturates on a strong model, so the tools earn their keep elsewhere.** Opus 5.5 reconciles all 54 cases with no tools at all when the whole ledger (≈ 570 invoices, ~23k tokens) is pasted into its prompt. Tools v2 match that accuracy at **2.6× lower cost per case** and less than half the input tokens, and unlike the pasted ledger they do not grow with the size of the books. On a real ledger of tens of thousands of invoices, the no-tools baseline is not an option at all.
+- **A missing capability fails silently.** v1 has no access to credit notes. On the 4 credit-note cases, in all 3 passes, the agent found the right invoice and the right gap amount, then reported a *partial payment*: a confident, plausible, wrong answer that in real life means chasing a customer for money they do not owe. Nothing in the transcript looks like a failure; only the eval catches it. v2's `expliquer_ecart` and `solde_client` surface unapplied credit notes, and the category goes from 0 % to 100 %.
+- **Better tools mean fewer calls, not just better answers.** v1 compensates for exact-match-only tools by calling `chercher_factures` on every case (3.2 tool calls per case, p95 latency 11.6 s). v2 resolves most lines with one `rapprocher_paiement` call and uses the others to confirm (1.9 calls, p95 8.0 s), for about the same cost as v1.
+- **Stable across reruns.** The pass rate does not move between the 3 passes (std dev 0) and no case flips between pass and fail. The v1 credit-note failure is systematic, not noise.
+- **Limits.** One model at one effort level; 54 cases from one generator (whose scenarios v2 was built to cover, see section 1). A weaker or cheaper model (Sonnet, Haiku) is where the no-tools baseline and v1 would be expected to drop; that comparison is one flag away (`--model`) and has not been run.
 
 ```bash
-npm run evals                      # full run, writes evals/results/<timestamp>/summary.md
-npm run evals -- --limit 5 --runs 1   # the trial above
+npm run evals                          # this run: 54 cases x 3 configs x 3 passes (~$14)
+npm run evals -- --limit 5 --runs 1    # quick trial (~$1)
+npm run evals -- --model claude-sonnet-5-5 --configs sans_outil,v2
 ```
 
 ## How it is graded
