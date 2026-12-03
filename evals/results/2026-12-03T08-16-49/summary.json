@@ -1,0 +1,161 @@
+{
+  "date": "2026-12-03T08:17:13.416Z",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "passages": 1,
+  "cas": [
+    "reference_courte-1",
+    "reference_exacte-6",
+    "reference_erronee-1",
+    "trop_percu-2",
+    "montant_ambigu-1"
+  ],
+  "duree_s": 24,
+  "resumes": [
+    {
+      "config": "sans_outil",
+      "executions": 5,
+      "passages": 1,
+      "reussite": 100,
+      "reussite_ecart_type": 0,
+      "reussite_par_niveau": {
+        "facile": 100,
+        "moyen": 100,
+        "piege": 100
+      },
+      "score_moyen": 1,
+      "cas_toujours_reussis": 5,
+      "cas_jamais_reussis": 0,
+      "cas_instables": 0,
+      "tokens_entree_moyen": 23058,
+      "tokens_sortie_moyen": 388,
+      "tokens_cache_lus_moyen": 0,
+      "cout_par_cas_usd": 0.123,
+      "cout_total_usd": 0.62,
+      "latence_p50_s": 6.1,
+      "latence_p95_s": 6.8,
+      "tours_moyen": 1,
+      "appels_outils_moyen": 0,
+      "usage_outils": {
+        "reponse_finale": 100
+      },
+      "erreurs": {}
+    },
+    {
+      "config": "v1",
+      "executions": 5,
+      "passages": 1,
+      "reussite": 100,
+      "reussite_ecart_type": 0,
+      "reussite_par_niveau": {
+        "facile": 100,
+        "moyen": 100,
+        "piege": 100
+      },
+      "score_moyen": 1,
+      "cas_toujours_reussis": 5,
+      "cas_jamais_reussis": 0,
+      "cas_instables": 0,
+      "tokens_entree_moyen": 5614,
+      "tokens_sortie_moyen": 456,
+      "tokens_cache_lus_moyen": 3110,
+      "cout_par_cas_usd": 0.0222,
+      "cout_total_usd": 0.11,
+      "latence_p50_s": 6.7,
+      "latence_p95_s": 7.4,
+      "tours_moyen": 2.6,
+      "appels_outils_moyen": 3,
+      "usage_outils": {
+        "chercher_factures": 100,
+        "expliquer_ecart": 20,
+        "rapprocher_paiement": 100,
+        "reponse_finale": 100
+      },
+      "erreurs": {}
+    },
+    {
+      "config": "v2",
+      "executions": 5,
+      "passages": 1,
+      "reussite": 100,
+      "reussite_ecart_type": 0,
+      "reussite_par_niveau": {
+        "facile": 100,
+        "moyen": 100,
+        "piege": 100
+      },
+      "score_moyen": 1,
+      "cas_toujours_reussis": 5,
+      "cas_jamais_reussis": 0,
+      "cas_instables": 0,
+      "tokens_entree_moyen": 9857,
+      "tokens_sortie_moyen": 397,
+      "tokens_cache_lus_moyen": 5490,
+      "cout_par_cas_usd": 0.0309,
+      "cout_total_usd": 0.15,
+      "latence_p50_s": 5,
+      "latence_p95_s": 6.9,
+      "tours_moyen": 2.6,
+      "appels_outils_moyen": 1.8,
+      "usage_outils": {
+        "expliquer_ecart": 20,
+        "rapprocher_paiement": 100,
+        "reponse_finale": 100,
+        "solde_client": 60
+      },
+      "erreurs": {}
+    }
+  ],
+  "par_categorie": [
+    {
+      "categorie": "reference_courte",
+      "niveau": "facile",
+      "n": 1,
+      "taux": {
+        "sans_outil": 100,
+        "v1": 100,
+        "v2": 100
+      }
+    },
+    {
+      "categorie": "reference_exacte",
+      "niveau": "facile",
+      "n": 1,
+      "taux": {
+        "sans_outil": 100,
+        "v1": 100,
+        "v2": 100
+      }
+    },
+    {
+      "categorie": "reference_erronee",
+      "niveau": "moyen",
+      "n": 1,
+      "taux": {
+        "sans_outil": 100,
+        "v1": 100,
+        "v2": 100
+      }
+    },
+    {
+      "categorie": "trop_percu",
+      "niveau": "moyen",
+      "n": 1,
+      "taux": {
+        "sans_outil": 100,
+        "v1": 100,
+        "v2": 100
+      }
+    },
+    {
+      "categorie": "montant_ambigu",
+      "niveau": "piege",
+      "n": 1,
+      "taux": {
+        "sans_outil": 100,
+        "v1": 100,
+        "v2": 100
+      }
+    }
+  ]
+}
