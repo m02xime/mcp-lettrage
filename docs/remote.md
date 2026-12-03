@@ -45,13 +45,14 @@ GRANT SELECT ON ALL TABLES IN SCHEMA public TO lettrage_lecture;
 
 ### 2. Server (any host that runs a Dockerfile or Node 20+: Railway, Render, Fly.io…)
 
-On Railway: one project with a PostgreSQL service and a service deployed from the GitHub repository (the Dockerfile is picked up automatically); set `DATABASE_URL` to the reference `${{Postgres.DATABASE_URL}}` (private network), seed through the database's public URL, then *Settings → Networking → Generate Domain*.
+On Railway: one project with a PostgreSQL service and a service deployed from the GitHub repository (the Dockerfile is picked up automatically); set `DATABASE_URL` to the reference `${{Postgres.DATABASE_URL}}` (private network), set `SEED_IF_EMPTY=1` so the server seeds the private database itself on first start, then *Settings → Networking → Generate Domain*.
 
 
 - Build: the repository's `Dockerfile` (or `npm ci && npm run build`, start `npm run start:http`)
 - Environment:
   - `DATABASE_URL`: the read-only role's connection string
   - `DB_READ_ONLY`: `1`
+  - `SEED_IF_EMPTY`: `1` to load the synthetic dataset at startup when the database is empty (no need to expose the database publicly to seed it)
   - `ALLOWED_HOSTS`: the public hostname, e.g. `mcp-lettrage.onrender.com` (Host-header check)
   - `RATE_LIMIT_PER_MIN` (optional): requests per minute per IP, default 60
 - Health check path: `/health`

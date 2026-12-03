@@ -12,6 +12,7 @@ WORKDIR /app
 ENV NODE_ENV=production PORT=3000 HOST=0.0.0.0
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
+COPY db ./db
 COPY package.json ./
 USER node
 EXPOSE 3000

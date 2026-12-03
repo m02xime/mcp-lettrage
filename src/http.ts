@@ -5,14 +5,17 @@
 //   POST /v1/mcp   tools v1, to compare
 //   GET  /health   liveness + DB check
 // Env: PORT (3000), HOST (0.0.0.0), ALLOWED_HOSTS (comma list, recommended in
-// production), RATE_LIMIT_PER_MIN (60 per IP).
+// production), RATE_LIMIT_PER_MIN (60 per IP), DB_READ_ONLY=1, SEED_IF_EMPTY=1
+// (load the synthetic dataset at startup when the database is empty, so the
+// database never has to be exposed publicly to be seeded).
 // No auth on purpose: the data is synthetic and every tool is read-only.
 import "./env.js";
 import { createMcpExpressApp } from "@modelcontextprotocol/sdk/server/express.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import type { Request, Response, NextFunction } from "express";
 import { pathToFileURL } from "node:url";
-import { pool } from "./db/pool.js";
+import { databaseUrl, pool } from "./db/pool.js";
+import { seederSiVide } from "./seed/run.js";
 import { creerServeur } from "./server.js";
 import type { VersionOutils } from "./tools/index.js";
 
@@ -75,6 +78,9 @@ export function creerApp(env = process.env) {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
+  if (process.env.SEED_IF_EMPTY === "1") {
+    console.log((await seederSiVide(databaseUrl())) ? "Base vide : jeu de données chargé" : "Base déjà chargée");
+  }
   const port = Number(process.env.PORT ?? 3000);
   const host = process.env.HOST ?? "0.0.0.0";
   const httpServer = creerApp().listen(port, host, () => console.log(`mcp-lettrage HTTP sur http://${host}:${port}/mcp`));

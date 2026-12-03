@@ -11,3 +11,10 @@ describe.skipIf(!process.env.DATABASE_URL)("DB_READ_ONLY", async () => {
     await expect(pool.query("UPDATE clients SET ville = ville WHERE id = 1")).rejects.toThrow();
   });
 });
+
+describe.skipIf(!process.env.DATABASE_URL)("seederSiVide", () => {
+  it("leaves an already seeded database alone", async () => {
+    const { seederSiVide } = await import("../src/seed/run.js");
+    expect(await seederSiVide(process.env.DATABASE_URL!)).toBe(false);
+  });
+});

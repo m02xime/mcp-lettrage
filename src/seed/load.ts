@@ -1,7 +1,7 @@
 import type pg from "pg";
 import type { Dataset } from "./generate.js";
 
-async function insert(c: pg.PoolClient, table: string, rows: object[]) {
+async function insert(c: pg.ClientBase, table: string, rows: object[]) {
   if (rows.length === 0) return;
   const cols = Object.keys(rows[0]!);
   // Batch to stay far below the 65535 parameter limit.
@@ -16,7 +16,7 @@ async function insert(c: pg.PoolClient, table: string, rows: object[]) {
   }
 }
 
-export async function loadDataset(c: pg.PoolClient, ds: Dataset) {
+export async function loadDataset(c: pg.ClientBase, ds: Dataset) {
   await insert(c, "clients", ds.clients);
   await insert(c, "factures", ds.factures);
   await insert(c, "avoirs", ds.avoirs);
