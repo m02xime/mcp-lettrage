@@ -18,7 +18,8 @@
     "build": "tsc -p tsconfig.build.json",
     "start": "node dist/server.js",
     "desktop-config": "tsx scripts/desktop-config.ts",
-    "evals:cases": "tsx scripts/build-cases.ts"
+    "evals:cases": "tsx scripts/build-cases.ts",
+    "evals": "tsx evals/run.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.16.0",
