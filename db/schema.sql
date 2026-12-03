@@ -1,6 +1,15 @@
 -- mcp-lettrage schema. All data is synthetic (see scripts/seed.ts).
 -- Idempotent: drops and recreates application objects.
 
+-- Extensions: created by db/bootstrap.sql locally (needs superuser). On a hosted
+-- Postgres where the owner may create them (Supabase, Neon...), do it here.
+DO $$ BEGIN
+  CREATE EXTENSION IF NOT EXISTS pg_trgm;
+  CREATE EXTENSION IF NOT EXISTS unaccent;
+EXCEPTION WHEN insufficient_privilege THEN
+  RAISE NOTICE 'pg_trgm / unaccent must be created by a superuser (db/bootstrap.sql)';
+END $$;
+
 DROP SCHEMA IF EXISTS verite CASCADE;
 DROP VIEW IF EXISTS v_factures_solde;
 DROP TABLE IF EXISTS lettrages, releves_bancaires, avoirs, factures, clients CASCADE;

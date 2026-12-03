@@ -130,7 +130,7 @@ npm install
 psql -U postgres -h localhost -f db/bootstrap.sql   # creates role + database + extensions (prompts for a password)
 cp .env.example .env                                # set DATABASE_URL (and ANTHROPIC_API_KEY for the evals)
 npm run db:seed                                     # schema + synthetic data, deterministic
-npm test                                            # 45 tests (DB tests skip without DATABASE_URL)
+npm test                                            # 49 tests (DB tests skip without DATABASE_URL)
 npm run tools:accuracy                              # tool-level results above, no API calls
 npm run build && npm run smoke -- dist              # MCP server over real stdio
 ```
@@ -143,6 +143,7 @@ npm run build && npm run smoke -- dist              # MCP server over real stdio
 | `evals [-- options]` | agent evals: `--configs sans_outil,v1,v2 --runs 3 --limit N --cases id,id --concurrency 4 --model ID --effort medium` |
 | `build`, `start` | compile to `dist/`, start the MCP server (`--tools v1\|v2`, default v2) |
 | `smoke [-- dist]` | spawn the server over stdio, list tools, match one line |
+| `dev:http`, `start:http` | remote MCP server over Streamable HTTP (`/mcp`, `/v1/mcp`, `/health`) |
 | `desktop-config [-- --both]` | print the Claude Desktop config block for this checkout |
 | `demo [-- v1]` | replay the Claude Desktop demo against the real MCP server over stdio, no LLM call |
 
@@ -162,6 +163,10 @@ Paste the printed block into `claude_desktop_config.json` (Windows: `%APPDATA%\C
 
 Full script: [`docs/claude-desktop.md`](docs/claude-desktop.md). To see what each tool returns for these lines without Claude Desktop or an API key: `npm run demo` (and `npm run demo -- v1` for comparison: v1 finds nothing for the first two).
 
+## Connect your Claude to a hosted server
+
+`src/http.ts` serves the same tools over **Streamable HTTP** (stateless, read-only, rate-limited): `POST /mcp` (v2) and `POST /v1/mcp` (v1). Once deployed, anyone can test it with nothing installed: in claude.ai, **Settings → Connectors → Add custom connector**, paste `https://<host>/mcp`, and ask *"Lettre la ligne VIR SEPA MARTIN & FILS F549 F505 F469"*. Deployment (hosted Postgres with a read-only role, Dockerfile, env vars) and a tunnel option for a one-off session: [`docs/remote.md`](docs/remote.md).
+
 ## Repository layout
 
 ```
@@ -169,9 +174,10 @@ db/            schema.sql (tables, balance view, trigram indexes, ground-truth s
 src/seed/      deterministic generator (PRNG, name lists, 13 scenarios) and loader
 src/tools/     shared ToolDef, label parser, v1, v2
 src/server.ts  MCP server (stdio)
+src/http.ts    remote MCP server (Streamable HTTP, stateless)
 evals/         cases.jsonl, grader, agent loop, no-tools ledger export, stats, runner, results/
 scripts/       seed, migrate, build-cases, tool-accuracy, smoke-stdio, desktop-config
-tests/         45 tests: generator invariants, parser, tools on the DB, MCP protocol, agent loop with a fake client
+tests/         49 tests: generator invariants, parser, tools on the DB, MCP protocol (stdio and HTTP), agent loop with a fake client
 ```
 
 ## Design notes
