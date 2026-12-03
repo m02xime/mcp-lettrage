@@ -12,6 +12,8 @@ A tester needs nothing installed: they add the URL as a custom connector in Clau
 
 ## For the tester
 
+Live instance: `https://mcp-lettrage-production.up.railway.app/mcp` (v2) and `https://mcp-lettrage-production.up.railway.app/v1/mcp` (v1).
+
 1. In claude.ai: **Settings → Connectors → Add custom connector**. Name `Lettrage`, URL `https://<host>/mcp`. Custom connectors may depend on your Claude plan.
 2. Enable it in a conversation (tools menu), then try:
    - *"Quels paiements reçus ne sont pas encore lettrés ?"*
