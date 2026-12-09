@@ -4,6 +4,10 @@
 
 **An MCP server for bank reconciliation, and an eval suite that measures whether its tools actually help an agent.**
 
+![Claude reconciling five bank lines through the hosted MCP server: it lists the unmatched lines, calls rapprocher_paiement on each, and returns a table with invoices, gaps and confidence](docs/demo.gif)
+
+*Claude (claude.ai, custom connector pointing at the hosted server) lists the unmatched bank lines, calls `rapprocher_paiement` on each and returns the matches: three exact payments, one 50 % instalment, and a bank-interest line it correctly refuses to match to any invoice.*
+
 *Lettrage* is the French accounting term for matching each incoming bank payment to the customer invoices it settles. It sounds trivial until you read a real bank statement:
 
 ```
