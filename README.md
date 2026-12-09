@@ -205,7 +205,7 @@ Full script: [`docs/claude-desktop.md`](docs/claude-desktop.md). To see what eac
 
 Listed in the [official MCP registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.m02xime/mcp-lettrage) as `io.github.m02xime/mcp-lettrage`.
 
-**Live instance:** `https://mcp-lettrage-production.up.railway.app/mcp` (tools v2) · `…/v1/mcp` (tools v1). In claude.ai: **Settings → Connectors → Add custom connector**, paste the URL, enable it in a conversation and ask *"Lettre la ligne VIR SEPA MARTIN & FILS F549 F505 F469"*.
+**Live instance:** `https://mcp-lettrage.vercel.app/mcp` (tools v2) · `…/v1/mcp` (tools v1). In claude.ai: **Settings → Connectors → Add custom connector**, paste the URL, enable it in a conversation and ask *"Lettre la ligne VIR SEPA MARTIN & FILS F549 F505 F469"*.
 
 `src/http.ts` serves the same tools over **Streamable HTTP** (stateless, read-only, rate-limited): `POST /mcp` (v2) and `POST /v1/mcp` (v1). Once deployed, anyone can test it with nothing installed: in claude.ai, **Settings → Connectors → Add custom connector**, paste `https://<host>/mcp`, and ask *"Lettre la ligne VIR SEPA MARTIN & FILS F549 F505 F469"*. Deployment (hosted Postgres with a read-only role, Dockerfile, env vars) and a tunnel option for a one-off session: [`docs/remote.md`](docs/remote.md).
 

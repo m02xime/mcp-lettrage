@@ -12,7 +12,7 @@ A tester needs nothing installed: they add the URL as a custom connector in Clau
 
 ## For the tester
 
-Live instance: `https://mcp-lettrage-production.up.railway.app/mcp` (v2) and `https://mcp-lettrage-production.up.railway.app/v1/mcp` (v1).
+Live instance: `https://mcp-lettrage.vercel.app/mcp` (v2) and `https://mcp-lettrage.vercel.app/v1/mcp` (v1).
 
 1. In claude.ai: **Settings → Connectors → Add custom connector**. Name `Lettrage`, URL `https://<host>/mcp`. Custom connectors may depend on your Claude plan.
 2. Enable it in a conversation (tools menu), then try:
@@ -45,10 +45,11 @@ GRANT USAGE ON SCHEMA public TO lettrage_lecture;
 GRANT SELECT ON ALL TABLES IN SCHEMA public TO lettrage_lecture;
 ```
 
-### 2. Server (any host that runs a Dockerfile or Node 20+: Railway, Render, Fly.io…)
+### 2. Server (Vercel, or any host that runs a Dockerfile or Node 20+: Render, Fly.io, Railway…)
 
-On Railway: one project with a PostgreSQL service and a service deployed from the GitHub repository (the Dockerfile is picked up automatically); set `DATABASE_URL` to the reference `${{Postgres.DATABASE_URL}}` (private network), set `SEED_IF_EMPTY=1` so the server seeds the private database itself on first start, then *Settings → Networking → Generate Domain*.
+The live instance runs for free on **Vercel (Hobby) + Neon (free Postgres)**. Import the GitHub repository into Vercel (the `vercel.json` and `api/index.js` serverless entry point are picked up automatically), add the Neon integration from the Vercel marketplace (it injects `DATABASE_URL`), set `DB_READ_ONLY=1`, `SEED_IF_EMPTY=1` and `ALLOWED_HOSTS=<your-project>.vercel.app`, then redeploy. The first request seeds the empty database under an advisory lock, so concurrent cold starts cannot seed it twice.
 
+Elsewhere (Docker or a plain Node process):
 
 - Build: the repository's `Dockerfile` (or `npm ci && npm run build`, start `npm run start:http`)
 - Environment:

@@ -7,11 +7,11 @@
     "url": "https://github.com/m02xime/mcp-lettrage",
     "source": "github"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://mcp-lettrage-production.up.railway.app/mcp"
+      "url": "https://mcp-lettrage.vercel.app/mcp"
     }
   ]
 }
