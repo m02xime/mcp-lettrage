@@ -146,6 +146,8 @@ Failures by category: v1 fails **every credit-note case (12/12) and now every di
 - **The 2 v2 misses are a convention, not a matching error.** On a double payment, Haiku found the already-settled invoice and the right gap amount but listed no invoice (`factures: []`), whereas the grader expects the invoice that was paid twice. The prompt does not say which one is right; making it explicit is the next fix to try.
 - **Variance appears on the small model.** Opus never flipped between passes; on Haiku 3 cases do (1 no-tools, 2 v2), which is why the suite runs several passes.
 
+> The eval harness of this project is now a standalone tool that evaluates **any** MCP server: [**mcp-evals**](https://github.com/m02xime/mcp-evals). Its [`examples/mcp-lettrage`](https://github.com/m02xime/mcp-evals/tree/main/examples/mcp-lettrage) reruns these 54 cases against the hosted server and reproduces the numbers above (Haiku: v1 86.4 %, v2 99.4 %).
+
 ## How it is graded
 
 Each case is one bank line. The agent sees only the line (id, date, label, amount) and must end by calling `reponse_finale` with `{factures, avoirs, type_ecart, montant_ecart, confiance, justification}`. Grading is pure code ([`evals/grade.ts`](evals/grade.ts)), with no LLM judge:
@@ -200,6 +202,8 @@ Paste the printed block into `claude_desktop_config.json` (Windows: `%APPDATA%\C
 Full script: [`docs/claude-desktop.md`](docs/claude-desktop.md). To see what each tool returns for these lines without Claude Desktop or an API key: `npm run demo` (and `npm run demo -- v1` for comparison: v1 finds nothing for the first two).
 
 ## Connect your Claude to a hosted server
+
+Listed in the [official MCP registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.m02xime/mcp-lettrage) as `io.github.m02xime/mcp-lettrage`.
 
 **Live instance:** `https://mcp-lettrage-production.up.railway.app/mcp` (tools v2) · `…/v1/mcp` (tools v1). In claude.ai: **Settings → Connectors → Add custom connector**, paste the URL, enable it in a conversation and ask *"Lettre la ligne VIR SEPA MARTIN & FILS F549 F505 F469"*.
 
