@@ -1,6 +1,6 @@
 # mcp-lettrage
 
-[![CI](https://github.com/m02xime/mcp-lettrage/actions/workflows/ci.yml/badge.svg)](https://github.com/m02xime/mcp-lettrage/actions/workflows/ci.yml)
+[![CI](https://github.com/m02xime/mcp-lettrage/actions/workflows/ci.yml/badge.svg)](https://github.com/m02xime/mcp-lettrage/actions/workflows/ci.yml) [![mcp-lettrage MCP server](https://glama.ai/mcp/servers/m02xime/mcp-lettrage/badges/score.svg)](https://glama.ai/mcp/servers/m02xime/mcp-lettrage)
 
 **An MCP server for bank reconciliation, and an eval suite that measures whether its tools actually help an agent.**
 
@@ -203,7 +203,7 @@ Full script: [`docs/claude-desktop.md`](docs/claude-desktop.md). To see what eac
 
 ## Connect your Claude to a hosted server
 
-Listed in the [official MCP registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.m02xime/mcp-lettrage) as `io.github.m02xime/mcp-lettrage`.
+Listed in the [official MCP registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.m02xime/mcp-lettrage) as `io.github.m02xime/mcp-lettrage`. Also on [Glama](https://glama.ai/mcp/servers/m02xime/mcp-lettrage), where you can browse the tools, check the server's quality score and try it in the [MCP Inspector](https://glama.ai/mcp/inspector).
 
 **Live instance:** `https://mcp-lettrage.vercel.app/mcp` (tools v2) · `…/v1/mcp` (tools v1). In claude.ai: **Settings → Connectors → Add custom connector**, paste the URL, enable it in a conversation and ask *"Lettre la ligne VIR SEPA MARTIN & FILS F549 F505 F469"*.
 
